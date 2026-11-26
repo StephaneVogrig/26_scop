@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   loaderGL.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: svogrig < svogrig@student.42.fr>           +#+  +:+       +#+        */
+/*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:32:04 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/25 20:44:56 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/11/26 16:16:46 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void loadGLextensions()
     loadGL(pfnglGetShaderInfoLog, "glGetShaderInfoLog");
     loadGL(pfnglCreateProgram, "glCreateProgram");
     loadGL(pfnglAttachShader, "glAttachShader");
+    loadGL(pfnglDetachShader, "glDetachShader");
     loadGL(pfnglLinkProgram, "glLinkProgram");
     loadGL(pfnglGetProgramiv, "glGetProgramiv");
     loadGL(pfnglGetProgramInfoLog, "glGetProgramInfoLog");

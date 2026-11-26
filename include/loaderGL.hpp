@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   loaderGL.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: svogrig < svogrig@student.42.fr>           +#+  +:+       +#+        */
+/*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:48:46 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/25 20:44:51 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/11/26 16:16:21 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ inline PFNGLGETSHADERIVPROC             pfnglGetShaderiv;
 inline PFNGLGETSHADERINFOLOGPROC        pfnglGetShaderInfoLog;
 inline PFNGLCREATEPROGRAMPROC           pfnglCreateProgram;
 inline PFNGLATTACHSHADERPROC            pfnglAttachShader;
+inline PFNGLDETACHSHADERPROC            pfnglDetachShader;
 inline PFNGLLINKPROGRAMPROC             pfnglLinkProgram;
 inline PFNGLGETPROGRAMIVPROC            pfnglGetProgramiv;
 inline PFNGLGETPROGRAMINFOLOGPROC       pfnglGetProgramInfoLog;
@@ -50,6 +51,7 @@ inline PFNGLDELETEPROGRAMPROC           pfnglDeleteProgram;
 # define glGetShaderInfoLog         pfnglGetShaderInfoLog
 # define glCreateProgram            pfnglCreateProgram
 # define glAttachShader             pfnglAttachShader
+# define glDetachShader             pfnglDetachShader
 # define glLinkProgram              pfnglLinkProgram
 # define glGetProgramiv             pfnglGetProgramiv
 # define glGetProgramInfoLog        pfnglGetProgramInfoLog
