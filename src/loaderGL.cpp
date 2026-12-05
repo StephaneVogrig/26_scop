@@ -6,11 +6,13 @@
 /*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:32:04 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/26 16:16:46 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/05 23:30:17 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
+#include <stdexcept>
+#include <string>
 #include "loaderGL.hpp"
 
 template <typename T>

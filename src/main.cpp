@@ -6,7 +6,7 @@
 /*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:19:16 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/26 16:14:04 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/05 23:33:56 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,13 @@
 #include "loaderGL.hpp"
 #include "Program.hpp"
 #include "Shader.hpp"
+#include "VBO.hpp"
+#include <vector>
 
 #define FG_RED      "\033[31m"
 #define FG_DEFAULT  "\033[39m"
 
-void processInput(Window& window, Input& input)
+void processInput(Window& window, const Input& input)
 {
     if (input.isKeyDown(GLFW_KEY_ESCAPE))
     {
@@ -41,25 +43,25 @@ int main(void)
         loadGLextensions();
 
         // vertex input
-        float vertices[] = {
+        std::vector<float> vertices = {
             -0.5f, -0.5f, 0.0f,
             0.5f, -0.5f, 0.0f,
             0.0f,  0.5f, 0.0f
         };
-        unsigned int VBO;
-        glGenBuffers(1, &VBO);
-        glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
         Program program("shaders/vertexShader.vert", "shaders/fragmentShader.frag");
         program.use();
 
         // vertex array object
-        unsigned int VAO;
+        GLuint VAO;
         glGenVertexArrays(1, &VAO);
         glBindVertexArray(VAO);
-        glBindBuffer(GL_ARRAY_BUFFER, VBO);
-        glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+
+        VBO vbo;
+        vbo.bind();
+        vbo.upload(vertices);
+
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
         glEnableVertexAttribArray(0);
 
         while (!window.shouldClose())
