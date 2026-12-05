@@ -13,7 +13,7 @@
 #ifndef Window_HPP
 # define Window_HPP
 
-#include <GLFW/glfw3.h>
+#include "loaderGL.hpp"
 #include "GlfwContext.hpp"
 #include "Input.hpp"
 
