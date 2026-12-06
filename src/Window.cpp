@@ -28,6 +28,7 @@ Window::Window(GlfwContext&, Input& input, int width, int height, const char* ti
     glfwSetFramebufferSizeCallback(_window, framebufferSizeCallback);
     glfwSetWindowUserPointer(_window, this);
     glfwSetKeyCallback(_window, keyCallback);
+    glfwSetWindowFocusCallback(_window, focusCallback);
 }
 
 Window::~Window()
@@ -66,8 +67,14 @@ void Window::keyCallback(GLFWwindow* window, int key, int scancode, int action, 
     (void)scancode;
     (void)mods;
     auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
-    if (self != nullptr)
+    self->_input.onKeyEvent(key, action);
+}
+
+void Window::focusCallback(GLFWwindow* window, int focused)
+{
+    if (!focused)
     {
-        self->_input.onKeyEvent(key, action);
+        auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
+        self->_input.reset();
     }
 }

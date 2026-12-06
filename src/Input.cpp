@@ -19,7 +19,7 @@ bool Input::isValidKey(int key)
 
 void Input::endFrame()
 {
-    constexpr std::uint8_t stableKeyMask = static_cast<std::uint8_t>(~(KeyState::JustPressed | KeyState::JustReleased));
+    constexpr std::uint8_t stableKeyMask = static_cast<std::uint8_t>(~(Pressed | Released | Repeat));
 
     for (std::uint8_t& state : _keys)
     {
@@ -34,22 +34,23 @@ void Input::onKeyEvent(int key, int action)
         return;
     }
 
-    uint8_t& state = _keys[static_cast<std::size_t>(key)];
+    std::uint8_t& state = _keys[static_cast<std::size_t>(key)];
 
-    // GLFW_REPEAT is intentionally ignored:
-    // the key is already marked Down since the initial PRESS,
-    // and OS auto-repeat events must not retrigger JustPressed.
     if (action == GLFW_PRESS)
     {
-        state = static_cast<std::uint8_t>(KeyState::Down | KeyState::JustPressed);
+        state = static_cast<std::uint8_t>(state | Pressed | Down);
+    }
+    else if (action == GLFW_REPEAT)
+    {
+        state = static_cast<std::uint8_t>(state | Repeat);
     }
     else if (action == GLFW_RELEASE)
     {
-        state = static_cast<std::uint8_t>(KeyState::JustReleased);
+        state = static_cast<std::uint8_t>((state & ~Down) | Released);
     }
 }
 
-bool Input::isKeyInState(int key, KeyState state) const
+bool Input::isKeyState(int key, KeyState state) const
 {
     if (!isValidKey(key))
     {
@@ -60,15 +61,25 @@ bool Input::isKeyInState(int key, KeyState state) const
 
 bool Input::isKeyDown(int key) const
 {
-    return isKeyInState(key, KeyState::Down);
+    return isKeyState(key, Down);
 }
 
 bool Input::isKeyPressed(int key) const
 {
-    return isKeyInState(key, KeyState::JustPressed);
+    return isKeyState(key, Pressed);
 }
 
 bool Input::isKeyReleased(int key) const
 {
-    return isKeyInState(key, KeyState::JustReleased);
+    return isKeyState(key, Released);
+}
+
+bool Input::isKeyRepeat(int key) const
+{
+    return isKeyState(key, Repeat);
+}
+
+void Input::reset()
+{
+    _keys.fill(0);
 }

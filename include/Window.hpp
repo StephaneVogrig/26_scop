@@ -33,6 +33,7 @@ class Window
     private:
         static void framebufferSizeCallback(GLFWwindow* window, int width, int height);
         static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+        static void focusCallback(GLFWwindow* window, int focused);
 
         GLFWwindow* _window = nullptr;
         Input& _input;

@@ -20,14 +20,6 @@
 class Input
 {
     public:
-        enum KeyState : std::uint8_t
-        {
-            None         = 0,
-            Down         = 1 << 0,
-            JustPressed  = 1 << 1,
-            JustReleased = 1 << 2
-        };
-
         Input() = default;
         ~Input() = default;
         Input(const Input&) = delete;
@@ -41,13 +33,25 @@ class Input
         bool isKeyDown(int key) const;
         bool isKeyPressed(int key) const;
         bool isKeyReleased(int key) const;
+        bool isKeyRepeat(int key) const;
+        void reset();
 
     private:
+
+        enum KeyState : std::uint8_t
+        {
+            Down        = 1 << 0,
+            Pressed     = 1 << 1,
+            Released    = 1 << 2,
+            Repeat      = 1 << 3
+        };
+
         static constexpr int MAX_KEYS = GLFW_KEY_LAST + 1;
         std::array<std::uint8_t, MAX_KEYS> _keys{};
 
+        bool isKeyState(int key, KeyState state) const;
+
         static bool isValidKey(int key);
-        bool isKeyInState(int key, KeyState state) const;
 };
 
 #endif
