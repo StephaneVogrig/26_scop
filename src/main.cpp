@@ -6,19 +6,20 @@
 /*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:19:16 by svogrig           #+#    #+#             */
-/*   Updated: 2026/12/05 23:33:56 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/06 01:22:45 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <cstdlib>
 #include <iostream>
+#include <vector>
 #include "GlfwContext.hpp"
 #include "Window.hpp"
 #include "loaderGL.hpp"
 #include "Program.hpp"
 #include "Shader.hpp"
+#include "VAO.hpp"
 #include "VBO.hpp"
-#include <vector>
 
 #define FG_RED      "\033[31m"
 #define FG_DEFAULT  "\033[39m"
@@ -31,7 +32,7 @@ void processInput(Window& window, const Input& input)
     }
 }
 
-int main(void)
+int main()
 {
     std::cout << "Scop start" << std::endl;
 
@@ -52,24 +53,21 @@ int main(void)
         Program program("shaders/vertexShader.vert", "shaders/fragmentShader.frag");
         program.use();
 
-        // vertex array object
-        GLuint VAO;
-        glGenVertexArrays(1, &VAO);
-        glBindVertexArray(VAO);
-
+        VAO vao;
         VBO vbo;
+
+        vao.bind();
         vbo.bind();
         vbo.upload(vertices);
+        vao.addAttribute(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float));
 
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
-        glEnableVertexAttribArray(0);
-
+        glClearColor(0.3f, 0.3f, 0.3f, 1.0f);
         while (!window.shouldClose())
         {
             processInput(window, input);
-            glClearColor(0.3f, 0.3f, 0.3f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
 
+            vao.bind();
             glDrawArrays(GL_TRIANGLES, 0, 3);
 
             window.swapBuffers();
