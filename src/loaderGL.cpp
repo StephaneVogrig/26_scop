@@ -6,7 +6,7 @@
 /*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:32:04 by svogrig           #+#    #+#             */
-/*   Updated: 2026/12/05 23:30:17 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/07 22:28:48 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,6 @@ void loadGLextensions()
     loadGL(pfnglDeleteVertexArrays, "glDeleteVertexArrays");
     loadGL(pfnglDeleteBuffers, "glDeleteBuffers");
     loadGL(pfnglDeleteProgram, "glDeleteProgram");
+    loadGL(pfnglGetUniformLocation, "glGetUniformLocation");
+    loadGL(pfnglUniform4f, "glUniform4f");
 }

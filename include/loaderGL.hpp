@@ -6,7 +6,7 @@
 /*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:48:46 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/26 16:16:21 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/09 02:33:30 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ inline PFNGLBINDVERTEXARRAYPROC         pfnglBindVertexArray;
 inline PFNGLDELETEVERTEXARRAYSPROC      pfnglDeleteVertexArrays;
 inline PFNGLDELETEBUFFERSPROC           pfnglDeleteBuffers;
 inline PFNGLDELETEPROGRAMPROC           pfnglDeleteProgram;
+inline PFNGLGETUNIFORMLOCATIONPROC      pfnglGetUniformLocation;
+inline PFNGLUNIFORM4FPROC               pfnglUniform4f;
 
 # define glGenBuffers               pfnglGenBuffers
 # define glBindBuffer               pfnglBindBuffer
@@ -64,6 +66,8 @@ inline PFNGLDELETEPROGRAMPROC           pfnglDeleteProgram;
 # define glDeleteVertexArrays       pfnglDeleteVertexArrays
 # define glDeleteBuffers            pfnglDeleteBuffers
 # define glDeleteProgram            pfnglDeleteProgram
+# define glGetUniformLocation       pfnglGetUniformLocation
+# define glUniform4f                pfnglUniform4f
 
 void loadGLextensions();
 
