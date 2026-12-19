@@ -6,7 +6,7 @@
 /*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:21:09 by svogrig           #+#    #+#             */
-/*   Updated: 2026/12/06 01:11:05 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/19 14:21:39 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 VBO::VBO()
 {
     glGenBuffers(1, &_id);
-    if (_id == 0) throw std::runtime_error("glGenBuffers failed");
+    if (_id == 0) throw std::runtime_error("VBO : glGenBuffers failed");
 }
 
 VBO::~VBO()
