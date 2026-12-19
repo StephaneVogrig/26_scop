@@ -10,6 +10,9 @@ Utilisation de GLFW 3.4
 
 ## Ressources
 
+### Algebre lineaire
+[Essence of linear algebra - 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
+
 ### GLFW
 [glfw](https://www.glfw.org/)
 

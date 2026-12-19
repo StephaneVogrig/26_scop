@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: svogrig < svogrig@student.42.fr>           +#+  +:+       +#+         #
+#    By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/11 17:48:44 by svogrig           #+#    #+#              #
-#    Updated: 2026/11/25 20:38:58 by svogrig          ###   ########.fr        #
+#    Updated: 2026/12/09 15:58:07 by svogrig          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ NAME_DEBUG		:=	scopdbg
 # sources ---------------------------------------------------------------------#
 
 DIR_SRC			:=	src
-SRC				:=  $(wildcard $(DIR_SRC)/*.cpp)
+SRC				:=  $(wildcard $(DIR_SRC)/*.cpp $(DIR_SRC)/*/*.cpp)
 
 DIR_BUILD		:=	.build
 DIR_TMP			:=	$(DIR_BUILD)/tmp
@@ -59,7 +59,7 @@ DIR_OBJ_DBG		:=	$(DIR_BUILD)/debug
 
 OBJ_REL			:=	$(addprefix $(DIR_OBJ_REL)/, $(SRC:.cpp=.o))
 OBJ_DBG			:=	$(addprefix $(DIR_OBJ_DBG)/, $(SRC:.cpp=.o))
-DEPS			:=	$(OBJ:.o=.d)
+DEPS			:=	$(OBJ_REL:.o=.d) $(OBJ_DBG:.o=.d)
 
 # compilation -----------------------------------------------------------------#
 

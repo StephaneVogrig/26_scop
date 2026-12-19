@@ -6,7 +6,7 @@
 /*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:48:46 by svogrig           #+#    #+#             */
-/*   Updated: 2026/12/09 02:33:30 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/19 13:24:45 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # define GLFW_INCLUDE_GLEXT
 # include <GLFW/glfw3.h>
-
 
 inline PFNGLCREATESHADERPROC            pfnglCreateShader;
 inline PFNGLSHADERSOURCEPROC            pfnglShaderSource;
@@ -41,7 +40,13 @@ inline PFNGLDELETEVERTEXARRAYSPROC      pfnglDeleteVertexArrays;
 inline PFNGLDELETEBUFFERSPROC           pfnglDeleteBuffers;
 inline PFNGLDELETEPROGRAMPROC           pfnglDeleteProgram;
 inline PFNGLGETUNIFORMLOCATIONPROC      pfnglGetUniformLocation;
+inline PFNGLUNIFORM1IPROC               pfnglUniform1i;
+inline PFNGLUNIFORM1FPROC               pfnglUniform1f;
 inline PFNGLUNIFORM4FPROC               pfnglUniform4f;
+inline PFNGLUNIFORM3FVPROC              pfnglUniform3fv;
+inline PFNGLUNIFORM4FVPROC              pfnglUniform4fv;
+inline PFNGLUNIFORMMATRIX4FVPROC        pfnglUniformMatrix4fv;
+inline PFNGLGENERATEMIPMAPPROC          pfnglGenerateMipmap;
 
 # define glGenBuffers               pfnglGenBuffers
 # define glBindBuffer               pfnglBindBuffer
@@ -67,7 +72,13 @@ inline PFNGLUNIFORM4FPROC               pfnglUniform4f;
 # define glDeleteBuffers            pfnglDeleteBuffers
 # define glDeleteProgram            pfnglDeleteProgram
 # define glGetUniformLocation       pfnglGetUniformLocation
+# define glUniform1i                pfnglUniform1i
+# define glUniform1f                pfnglUniform1f
 # define glUniform4f                pfnglUniform4f
+# define glUniform3fv               pfnglUniform3fv
+# define glUniform4fv               pfnglUniform4fv
+# define glUniformMatrix4fv         pfnglUniformMatrix4fv
+# define glGenerateMipmap           pfnglGenerateMipmap
 
 void loadGLextensions();
 
