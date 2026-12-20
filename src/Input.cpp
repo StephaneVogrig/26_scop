@@ -12,19 +12,44 @@
 
 #include "Input.hpp"
 
-bool Input::isValidKey(int key)
-{
-    return (key >= 0) && (key < MAX_KEYS);
-}
-
 void Input::endFrame()
 {
-    constexpr std::uint8_t stableKeyMask = static_cast<std::uint8_t>(~(Pressed | Released | Repeat));
+    constexpr std::uint8_t stableMask = static_cast<std::uint8_t>(~(Pressed | Released | Repeat));
 
     for (std::uint8_t& state : _keys)
     {
-        state &= stableKeyMask;
+        state &= stableMask;
     }
+
+    for (std::uint8_t& state : _mouseButtons)
+    {
+        state &= stableMask;
+    }
+
+    _mouseDeltaX = 0.0;
+    _mouseDeltaY = 0.0;
+    _scrollDeltaX = 0.0;
+    _scrollDeltaY = 0.0;
+}
+
+void Input::reset()
+{
+    _keys.fill(0);
+    _mouseButtons.fill(0);
+    _mouseX = 0.0;
+    _mouseY = 0.0;
+    _mouseDeltaX = 0.0;
+    _mouseDeltaY = 0.0;
+    _scrollDeltaX = 0.0;
+    _scrollDeltaY = 0.0;
+    _hasMousePos = false;
+}
+
+// --------------- Keyboard ---------------------
+
+bool Input::isValidKey(int key)
+{
+    return (key >= 0) && (key < MAX_KEYS);
 }
 
 void Input::onKeyEvent(int key, int action)
@@ -79,7 +104,114 @@ bool Input::isKeyRepeat(int key) const
     return isKeyState(key, Repeat);
 }
 
-void Input::reset()
+// ---------------- mouse -----------------
+
+bool Input::isValidMouseButton(int button)
 {
-    _keys.fill(0);
+    return (button >= 0) && (button < MAX_MOUSE_BUTTONS);
+}
+
+void Input::onMouseMove(double x, double y)
+{
+    if (_hasMousePos)
+    {
+        _mouseDeltaX += x - _mouseX;
+        _mouseDeltaY += _mouseY - y;
+    }
+    else
+    {
+        _hasMousePos = true;
+    }
+    _mouseX = x;
+    _mouseY = y;
+}
+
+void Input::onMouseButton(int button, int action)
+{
+    if (!isValidMouseButton(button))
+    {
+        return;
+    }
+
+    std::uint8_t& state = _mouseButtons[static_cast<std::size_t>(button)];
+
+    if (action == GLFW_PRESS)
+    {
+        state = static_cast<std::uint8_t>(state | Pressed | Down);
+    }
+    else if (action == GLFW_RELEASE)
+    {
+        state = static_cast<std::uint8_t>((state & ~Down) | Released);
+    }
+}
+
+void Input::onMouseScroll(double xOffset, double yOffset)
+{
+    _scrollDeltaX += xOffset;
+    _scrollDeltaY += yOffset;
+}
+
+
+bool Input::isMouseButtonState(int button, KeyState state) const
+{
+    if (!isValidMouseButton(button))
+    {
+        return false;
+    }
+    return (_mouseButtons[static_cast<std::size_t>(button)] & state) != 0;
+}
+
+bool Input::isMouseButtonDown(int button) const
+{
+    return isMouseButtonState(button, Down);
+}
+
+bool Input::isMouseButtonPressed(int button) const
+{
+    return isMouseButtonState(button, Pressed);
+}
+
+bool Input::isMouseButtonReleased(int button) const
+{
+    return isMouseButtonState(button, Released);
+}
+
+bool Input::isMouseMoved() const
+{
+    return (_mouseDeltaX != 0.0) || (_mouseDeltaY != 0.0);
+}
+
+bool Input::isMouseScrolled() const
+{
+    return (_scrollDeltaX != 0.0) || (_scrollDeltaY != 0.0);
+}
+
+double Input::mouseX() const
+{
+    return _mouseX;
+}
+
+double Input::mouseY() const
+{
+    return _mouseY;
+}
+
+double Input::mouseDeltaX() const
+{
+    return _mouseDeltaX;
+}
+
+double Input::mouseDeltaY() const
+{
+    return _mouseDeltaY;
+}
+
+double Input::scrollDeltaX() const
+{
+    return _scrollDeltaX;
+}
+
+double Input::scrollDeltaY() const
+{
+    return _scrollDeltaY;
 }
