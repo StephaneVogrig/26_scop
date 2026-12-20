@@ -29,11 +29,15 @@ class Window
         void swapBuffers() const;
         void pollEvents() const;
         void requestClose() const;
+        void switchCursorCapture() const;
 
     private:
         static void framebufferSizeCallback(GLFWwindow* window, int width, int height);
         static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
         static void focusCallback(GLFWwindow* window, int focused);
+        static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
+        static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
+        static void scrollCallback(GLFWwindow* window, double xoffset, double yoffset);
 
         GLFWwindow* _window = nullptr;
         Input& _input;

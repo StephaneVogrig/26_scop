@@ -29,6 +29,10 @@ Window::Window(GlfwContext&, Input& input, int width, int height, const char* ti
     glfwSetWindowUserPointer(_window, this);
     glfwSetKeyCallback(_window, keyCallback);
     glfwSetWindowFocusCallback(_window, focusCallback);
+    glfwSetCursorPosCallback(_window, mouseCallback);
+    glfwSetMouseButtonCallback(_window, mouseButtonCallback);
+    glfwSetScrollCallback(_window, scrollCallback);
+    glfwSetInputMode(_window, GLFW_CURSOR,  GLFW_CURSOR_DISABLED);
 }
 
 Window::~Window()
@@ -56,6 +60,15 @@ void Window::requestClose() const
     glfwSetWindowShouldClose(_window, GLFW_TRUE);
 }
 
+void Window::switchCursorCapture() const
+{
+    int currentMode = glfwGetInputMode(_window, GLFW_CURSOR);
+    int newMode = currentMode == GLFW_CURSOR_DISABLED ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_DISABLED;
+    glfwSetInputMode(_window, GLFW_CURSOR, newMode);
+}
+
+// -------------------- callback functions -------------------------
+
 void Window::framebufferSizeCallback(GLFWwindow* window, int width, int height)
 {
     (void)window;
@@ -76,5 +89,33 @@ void Window::focusCallback(GLFWwindow* window, int focused)
     {
         auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
         self->_input.reset();
+    }
+}
+
+void Window::mouseCallback(GLFWwindow* window, double xpos, double ypos)
+{
+    auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
+    if (self != nullptr)
+    {
+        self->_input.onMouseMove(xpos, ypos);
+    }
+}
+
+void Window::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
+{
+    (void)mods;
+    auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
+    if (self != nullptr)
+    {
+        self->_input.onMouseButton(button, action);
+    }
+}
+
+void Window::scrollCallback(GLFWwindow* window, double xoffset, double yoffset)
+{
+    auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
+    if (self != nullptr)
+    {
+        self->_input.onMouseScroll(xoffset, yoffset);
     }
 }
