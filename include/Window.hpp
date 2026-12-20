@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Window.hpp                                     :+:      :+:    :+:   */
+/*   Window.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: svogrig < svogrig@student.42.fr>           +#+  +:+       +#+        */
+/*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:10:12 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/25 14:03:09 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/20 19:31:18 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,11 @@ class Window
         ~Window();
 
         bool shouldClose() const;
-        void swapBuffers() const;
-        void pollEvents() const;
-        void requestClose() const;
-        void switchCursorCapture() const;
+        void swapBuffers();
+        void pollEvents();
+        void requestClose();
+        void switchCursorCapture();
+        bool isCursorCaptured() const;
 
     private:
         static void framebufferSizeCallback(GLFWwindow* window, int width, int height);

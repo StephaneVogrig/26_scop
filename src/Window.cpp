@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Window.cpp                                     :+:      :+:    :+:   */
+/*   Window.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: svogrig < svogrig@student.42.fr>           +#+  +:+       +#+        */
+/*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:23:18 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/25 14:05:27 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/20 19:44:05 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,26 +45,31 @@ bool Window::shouldClose() const
     return glfwWindowShouldClose(_window) != 0;
 }
 
-void Window::swapBuffers() const
+void Window::swapBuffers()
 {
     glfwSwapBuffers(_window);
 }
 
-void Window::pollEvents() const
+void Window::pollEvents()
 {
     glfwPollEvents();
 }
 
-void Window::requestClose() const
+void Window::requestClose()
 {
     glfwSetWindowShouldClose(_window, GLFW_TRUE);
 }
 
-void Window::switchCursorCapture() const
+void Window::switchCursorCapture()
 {
-    int currentMode = glfwGetInputMode(_window, GLFW_CURSOR);
-    int newMode = currentMode == GLFW_CURSOR_DISABLED ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_DISABLED;
+    const int newMode = isCursorCaptured() ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_DISABLED;
     glfwSetInputMode(_window, GLFW_CURSOR, newMode);
+    _input.resetMousePosition();
+}
+
+bool Window::isCursorCaptured() const
+{
+    return glfwGetInputMode(_window, GLFW_CURSOR) == GLFW_CURSOR_DISABLED;
 }
 
 // -------------------- callback functions -------------------------
@@ -80,12 +85,16 @@ void Window::keyCallback(GLFWwindow* window, int key, int scancode, int action, 
     (void)scancode;
     (void)mods;
     auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
-    self->_input.onKeyEvent(key, action);
+    if (self != nullptr)
+    {
+        self->_input.onKeyEvent(key, action);
+    }
 }
 
 void Window::focusCallback(GLFWwindow* window, int focused)
 {
-    if (!focused)
+    auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
+    if ((self != nullptr) && (!focused))
     {
         auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
         self->_input.reset();

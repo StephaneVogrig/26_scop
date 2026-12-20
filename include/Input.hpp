@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Input.hpp                                     :+:      :+:    :+:   */
+/*   Input.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: svogrig < svogrig@student.42.fr>           +#+  +:+       +#+        */
+/*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 00:14:34 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/25 13:21:05 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/20 19:43:05 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,8 @@ class Input
         double scrollDeltaX() const;
         double scrollDeltaY() const;
 
+        void resetMousePosition();
+
     private:
 
         enum KeyState : std::uint8_t
@@ -79,7 +81,7 @@ class Input
         double _mouseDeltaY = 0.0;
         double _scrollDeltaX = 0.0;
         double _scrollDeltaY = 0.0;
-        bool _hasMousePos = false;
+        bool   _mouseInitialized = false;
 
         bool isKeyState(int key, KeyState state) const;
         bool isMouseButtonState(int button, KeyState state) const;

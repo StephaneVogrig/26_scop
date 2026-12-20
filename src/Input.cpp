@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Input.cpp                                     :+:      :+:    :+:   */
+/*   Input.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: svogrig < svogrig@student.42.fr>           +#+  +:+       +#+        */
+/*   By: svogrig <svogrig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 00:44:58 by svogrig           #+#    #+#             */
-/*   Updated: 2026/11/25 13:25:15 by svogrig          ###   ########.fr       */
+/*   Updated: 2026/12/20 19:41:46 by svogrig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void Input::reset()
     _mouseDeltaY = 0.0;
     _scrollDeltaX = 0.0;
     _scrollDeltaY = 0.0;
-    _hasMousePos = false;
+    _mouseInitialized = false;
 }
 
 // --------------- Keyboard ---------------------
@@ -113,14 +113,14 @@ bool Input::isValidMouseButton(int button)
 
 void Input::onMouseMove(double x, double y)
 {
-    if (_hasMousePos)
+    if (_mouseInitialized)
     {
         _mouseDeltaX += x - _mouseX;
         _mouseDeltaY += _mouseY - y;
     }
     else
     {
-        _hasMousePos = true;
+        _mouseInitialized = true;
     }
     _mouseX = x;
     _mouseY = y;
@@ -214,4 +214,9 @@ double Input::scrollDeltaX() const
 double Input::scrollDeltaY() const
 {
     return _scrollDeltaY;
+}
+
+void Input::resetMousePosition()
+{
+    _mouseInitialized = false;
 }
