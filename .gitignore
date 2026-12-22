@@ -61,3 +61,5 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+.not_in_Git
